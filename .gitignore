@@ -224,6 +224,7 @@ __marimo__/
 # Data Mining & Datasets
 # =========================
 *.csv
+!Data_Mining/*.csv
 *.xlsx
 *.zip
 *.bak
