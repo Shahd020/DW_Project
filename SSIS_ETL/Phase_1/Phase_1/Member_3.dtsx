@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Member_3"
   DTS:PackageType="5"
-  DTS:VersionBuild="17"
-  DTS:VersionGUID="{96B0180B-5369-406E-A70C-B54CCCDD4883}">
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{D54CB62A-C0A8-47F1-AAD1-F15D48B03E83}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -760,6 +760,172 @@
                       refId="Package\Data Flow Task\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
                       lineageId="Package\Data Flow Task\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\Derived Column 2"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column 2"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\Derived Column 2.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\Derived Column 2.Inputs[Derived Column Input].Columns[Show_Id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="400"
+                      cachedName="Show_Id"
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[Show_Id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Data Flow Task\Derived Column 2.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Output].Columns[SourceKey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="12"
+                      lineageId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Output].Columns[SourceKey]"
+                      name="SourceKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"A_" + (DT_WSTR,10)#{Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[Show_Id]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"A_" + (DT_WSTR,10)Show_Id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Data Flow Task\Derived Column 2.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\Derived Column 3"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column 3"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\Derived Column 3.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\Derived Column 3.Inputs[Derived Column Input].Columns[show_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="400"
+                      cachedName="show_id"
+                      lineageId="Package\Data Flow Task\Flat File Source 1.Outputs[Flat File Source Output].Columns[show_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Data Flow Task\Derived Column 3.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Output].Columns[SourceKey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="12"
+                      lineageId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Output].Columns[SourceKey]"
+                      name="SourceKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"B_" + (DT_WSTR,10)#{Package\Data Flow Task\Flat File Source 1.Outputs[Flat File Source Output].Columns[show_id]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"B_" + (DT_WSTR,10)show_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Data Flow Task\Derived Column 3.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1662,6 +1828,13 @@
                       cachedName="Copy of Duration"
                       externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Duration]"
                       lineageId="Package\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Duration]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SourceKey]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="SourceKey"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceKey]"
+                      lineageId="Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[SourceKey]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -1704,6 +1877,11 @@
                       dataType="wstr"
                       length="4000"
                       name="Duration" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceKey]"
+                      dataType="wstr"
+                      length="12"
+                      name="SourceKey" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1741,11 +1919,12 @@
               version="1">
               <inputs>
                 <input
-                  refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1]"
-                  name="Union All Input 1">
+                  refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3]"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Show_Id]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Show_Id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="400"
@@ -1760,7 +1939,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Category]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Category]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="400"
@@ -1775,7 +1954,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Title]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Title]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -1790,7 +1969,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Director]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Director]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -1805,7 +1984,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Cast]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Cast]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -1820,7 +1999,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Country]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Country]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -1835,7 +2014,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Release_Date]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Release_Date]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
@@ -1850,7 +2029,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Rating]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Rating]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -1865,7 +2044,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Duration]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Duration]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="400"
@@ -1880,7 +2059,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Type]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Type]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -1895,7 +2074,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[Description]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[Description]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -1909,16 +2088,30 @@
                           name="OutputColumnLineageID">#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[Description]}</property>
                       </properties>
                     </inputColumn>
+                    <inputColumn
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3].Columns[SourceKey]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="SourceKey"
+                      lineageId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Output].Columns[SourceKey]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[SourceKey]}</property>
+                      </properties>
+                    </inputColumn>
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
                 <input
-                  refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2]"
+                  refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1]"
                   hasSideEffects="true"
-                  name="Union All Input 2">
+                  name="Union All Input 1">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[show_id]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[show_id]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="400"
@@ -1933,12 +2126,12 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[listed_in]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[type]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="4000"
-                      cachedName="listed_in"
-                      lineageId="Package\Data Flow Task\Flat File Source 1.Outputs[Flat File Source Output].Columns[listed_in]">
+                      cachedLength="400"
+                      cachedName="type"
+                      lineageId="Package\Data Flow Task\Flat File Source 1.Outputs[Flat File Source Output].Columns[type]">
                       <properties>
                         <property
                           containsID="true"
@@ -1948,7 +2141,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[title]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[title]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -1963,7 +2156,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[director]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[director]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="400"
@@ -1978,7 +2171,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[cast]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[cast]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -1993,7 +2186,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[country]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[country]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -2008,7 +2201,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[date_added]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[date_added]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
@@ -2023,7 +2216,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[rating]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[rating]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="400"
@@ -2038,7 +2231,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[duration]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[duration]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -2053,12 +2246,12 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[type]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[listed_in]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="400"
-                      cachedName="type"
-                      lineageId="Package\Data Flow Task\Flat File Source 1.Outputs[Flat File Source Output].Columns[type]">
+                      cachedLength="4000"
+                      cachedName="listed_in"
+                      lineageId="Package\Data Flow Task\Flat File Source 1.Outputs[Flat File Source Output].Columns[listed_in]">
                       <properties>
                         <property
                           containsID="true"
@@ -2068,7 +2261,7 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2].Columns[description]"
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[description]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="4000"
@@ -2082,14 +2275,28 @@
                           name="OutputColumnLineageID">#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[Description]}</property>
                       </properties>
                     </inputColumn>
+                    <inputColumn
+                      refId="Package\Data Flow Task\Union All.Inputs[Union All Input 1].Columns[SourceKey]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="SourceKey"
+                      lineageId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Output].Columns[SourceKey]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[SourceKey]}</property>
+                      </properties>
+                    </inputColumn>
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
                 <input
-                  refId="Package\Data Flow Task\Union All.Inputs[Union All Input 3]"
+                  refId="Package\Data Flow Task\Union All.Inputs[Union All Input 2]"
                   dangling="true"
                   hasSideEffects="true"
-                  name="Union All Input 3">
+                  name="Union All Input 2">
                   <externalMetadataColumns />
                 </input>
               </inputs>
@@ -2175,6 +2382,12 @@
                       length="4000"
                       lineageId="Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[Description]"
                       name="Description" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[SourceKey]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[SourceKey]"
+                      name="SourceKey" />
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
@@ -2198,13 +2411,23 @@
               name="Derived Column Output"
               startId="Package\Data Flow Task\Derived Column 1.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Data Flow Task.Paths[Flat File Source Output]"
+              refId="Package\Data Flow Task.Paths[Derived Column Output2]"
+              endId="Package\Data Flow Task\Union All.Inputs[Union All Input 3]"
+              name="Derived Column Output"
+              startId="Package\Data Flow Task\Derived Column 2.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Data Flow Task.Paths[Derived Column Output3]"
               endId="Package\Data Flow Task\Union All.Inputs[Union All Input 1]"
+              name="Derived Column Output"
+              startId="Package\Data Flow Task\Derived Column 3.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Data Flow Task.Paths[Flat File Source Output]"
+              endId="Package\Data Flow Task\Derived Column 2.Inputs[Derived Column Input]"
               name="Flat File Source Output"
               startId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output]" />
             <path
               refId="Package\Data Flow Task.Paths[Flat File Source Output1]"
-              endId="Package\Data Flow Task\Union All.Inputs[Union All Input 2]"
+              endId="Package\Data Flow Task\Derived Column 3.Inputs[Derived Column Input]"
               name="Flat File Source Output"
               startId="Package\Data Flow Task\Flat File Source 1.Outputs[Flat File Source Output]" />
             <path
@@ -2245,7 +2468,7 @@
     design-time-name="Package\Data Flow Task">
     <LayoutInfo>
       <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="159.2,41.6"
           Id="Package\Data Flow Task\Flat File Source 1"
@@ -2253,7 +2476,7 @@
         <NodeLayout
           Size="155.2,41.6"
           Id="Package\Data Flow Task\Data Conversion"
-          TopLeft="226.952381221683,428.941176128887" />
+          TopLeft="257.904762239953,529.627450550435" />
         <NodeLayout
           Size="151.2,41.6"
           Id="Package\Data Flow Task\Flat File Source"
@@ -2261,26 +2484,26 @@
         <NodeLayout
           Size="152.8,41.6"
           Id="Package\Data Flow Task\Derived Column"
-          TopLeft="150.999999282616,259.235291884896" />
+          TopLeft="181.952380300886,359.921566306444" />
         <NodeLayout
           Size="120,41.6"
           Id="Package\Data Flow Task\Union All"
-          TopLeft="142.857143161248,74.1764705232167" />
+          TopLeft="173.809524179518,174.862744944765" />
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\Data Flow Task\OLE DB Destination"
-          TopLeft="370.777777664481,501.915027569591" />
+          TopLeft="401.730158682751,602.601301991139" />
         <NodeLayout
           Size="162.4,41.6"
           Id="Package\Data Flow Task\Derived Column 1"
-          TopLeft="135.892857432137,163.682352798404" />
+          TopLeft="166.845238450407,264.368627219952" />
         <NodeLayout
           Size="153.6,41.6"
           Id="Package\Data Flow Task\Conditional Split"
-          TopLeft="155.99999920811,346.235290588495" />
+          TopLeft="186.95238022638,446.921565010043" />
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Union All Output 1]"
-          TopLeft="202.857143161248,115.776470523217">
+          TopLeft="233.809524179518,216.462744944765">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2313,76 +2536,8 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Data Flow Task.Paths[Flat File Source Output1]"
-          TopLeft="353.171429026066,47.1150280937615">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-131.647619198151,27.0614424294552"
-              Start="0,0"
-              End="-131.647619198151,19.5614424294552">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,12.0232224911248" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,12.0232224911248"
-                    Point2="0,16.0232224911248"
-                    Point3="-4,16.0232224911248" />
-                  <mssgle:LineSegment
-                    End="-127.647619198151,16.0232224911248" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-127.647619198151,16.0232224911248"
-                    Point2="-131.647619198151,16.0232224911248"
-                    Point3="-131.647619198151,20.0232224911248" />
-                  <mssgle:LineSegment
-                    End="-131.647619198151,19.5614424294552" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Data Flow Task.Paths[Flat File Source Output]"
-          TopLeft="133.457142852581,45.0117647554841">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="50.7333336420004,29.1647057677326"
-              Start="0,0"
-              End="50.7333336420004,21.6647057677326">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,13.2685757835259" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,13.2685757835259"
-                    Point2="0,17.2685757835259"
-                    Point3="4,17.2685757835259" />
-                  <mssgle:LineSegment
-                    End="46.7333336420004,17.2685757835259" />
-                  <mssgle:CubicBezierSegment
-                    Point1="46.7333336420004,17.2685757835259"
-                    Point2="50.7333336420004,17.2685757835259"
-                    Point3="50.7333336420004,21.2685757835259" />
-                  <mssgle:LineSegment
-                    End="50.7333336420004,21.6647057677326" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\Data Flow Task.Paths[Derived Column Output1]"
-          TopLeft="217.092857432137,205.282352798404">
+          TopLeft="248.045238450407,305.968627219952">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2416,7 +2571,7 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Derived Column Output]"
-          TopLeft="230.099999245362,300.835291884896">
+          TopLeft="261.052380263632,401.521566306444">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2438,7 +2593,7 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Data Conversion Output]"
-          TopLeft="304.552381221683,470.541176128887">
+          TopLeft="335.504762239953,571.227450550435">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2449,17 +2604,17 @@
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,11.686925720352" />
+                    End="0,11.6869257203521" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,11.686925720352"
-                    Point2="0,15.686925720352"
-                    Point3="4,15.686925720352" />
+                    Point1="0,11.6869257203521"
+                    Point2="0,15.6869257203521"
+                    Point3="4,15.6869257203521" />
                   <mssgle:LineSegment
-                    End="147.825396442799,15.686925720352" />
+                    End="147.825396442799,15.6869257203521" />
                   <mssgle:CubicBezierSegment
-                    Point1="147.825396442799,15.686925720352"
-                    Point2="151.825396442799,15.686925720352"
-                    Point3="151.825396442799,19.686925720352" />
+                    Point1="147.825396442799,15.6869257203521"
+                    Point2="151.825396442799,15.6869257203521"
+                    Point3="151.825396442799,19.6869257203521" />
                   <mssgle:LineSegment
                     End="151.825396442799,23.8738514407039" />
                 </mssgle:SegmentCollection>
@@ -2468,13 +2623,13 @@
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="67.9126982213995,20.686925720352,16,16"
+              BoundingBox="67.9126982213995,20.6869257203521,16,16"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Valid_Title]"
-          TopLeft="232.799999208109,387.835290588495">
+          TopLeft="263.752380226379,488.521565010043">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2506,6 +2661,126 @@
             <mssgm:EdgeLabel
               BoundingBox="12.0816597567867,25.5529427701959,47.5890625,11.0625"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Data Flow Task\Derived Column 2"
+          TopLeft="60.0000001277244,89.9607842395462" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Data Flow Task\Derived Column 3"
+          TopLeft="275.000000585403,90.2352940385523" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Flat File Source Output]"
+          TopLeft="137.328571490153,45.0117647554841">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.949019484062"
+              Start="0,0"
+              End="0,37.449019484062">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.449019484062" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Flat File Source Output1]"
+          TopLeft="354.685714805734,47.1150280937615">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.1202659447908"
+              Start="0,0"
+              End="0,35.6202659447908">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.6202659447908" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Derived Column Output2]"
+          TopLeft="141.200000127724,131.560784239546">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="92.609524051794,43.301960705219"
+              Start="0,0"
+              End="92.609524051794,35.801960705219">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.6509803526095" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.6509803526095"
+                    Point2="0,21.6509803526095"
+                    Point3="4,21.6509803526095" />
+                  <mssgle:LineSegment
+                    End="88.609524051794,21.6509803526095" />
+                  <mssgle:CubicBezierSegment
+                    Point1="88.609524051794,21.6509803526095"
+                    Point2="92.609524051794,21.6509803526095"
+                    Point3="92.609524051794,25.6509803526095" />
+                  <mssgle:LineSegment
+                    End="92.609524051794,35.801960705219" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Derived Column Output3]"
+          TopLeft="356.200000585403,131.835294038552">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-103.723809739218,43.0274509062128"
+              Start="0,0"
+              End="-103.723809739218,35.5274509062128">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.4767801418365" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.4767801418365"
+                    Point2="0,25.4767801418365"
+                    Point3="-4,25.4767801418365" />
+                  <mssgle:LineSegment
+                    End="-99.7238097392179,25.4767801418365" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-99.7238097392179,25.4767801418365"
+                    Point2="-103.723809739218,25.4767801418365"
+                    Point3="-103.723809739218,29.4767801418365" />
+                  <mssgle:LineSegment
+                    End="-103.723809739218,35.5274509062128" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

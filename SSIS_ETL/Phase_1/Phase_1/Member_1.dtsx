@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Member_1"
   DTS:PackageType="5"
-  DTS:VersionBuild="27"
-  DTS:VersionGUID="{B55410AD-320C-45C0-98CD-67D4D087D52D}">
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{2B50E852-1DD9-4FCD-AE22-EA31C8EB2470}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -276,7 +276,17 @@
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
-  <DTS:Variables />
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0FF80CB3-67C8-46BF-BEAD-9CBF81A40896}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="VariableInvalidDates">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
       DTS:refId="Package\Data Flow Task"
@@ -436,6 +446,50 @@
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
                           name="FriendlyExpression">ISNULL(Release_Date) || TRIM(Release_Date) == "" ? NULL(DT_WSTR,4) : (DT_WSTR,4)YEAR((DT_DATE)Release_Date)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[release_month]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[release_month]"
+                      name="release_month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[Release_Date]}) || [TRIM](#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[Release_Date]}) == "" ? NULL(DT_I4) : [MONTH]((DT_DATE)[TRIM](#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[Release_Date]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(Release_Date) || TRIM(Release_Date) == "" ? NULL(DT_I4) : MONTH((DT_DATE)TRIM(Release_Date))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[release_day]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[release_day]"
+                      name="release_day"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[Release_Date]}) || [TRIM](#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[Release_Date]}) == "" ? NULL(DT_I4) : [DAY]((DT_DATE)[TRIM](#{Package\Data Flow Task\Union All.Outputs[Union All Output 1].Columns[Release_Date]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(Release_Date) || TRIM(Release_Date) == "" ? NULL(DT_I4) : DAY((DT_DATE)TRIM(Release_Date))</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -1319,6 +1373,18 @@
                       cachedName="release_year"
                       externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReleaseYear]"
                       lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[release_year]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[release_month]"
+                      cachedDataType="i4"
+                      cachedName="release_month"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReleaseMonth]"
+                      lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[release_month]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[release_day]"
+                      cachedDataType="i4"
+                      cachedName="release_day"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReleaseDay]"
+                      lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[release_day]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -1331,6 +1397,14 @@
                       dataType="wstr"
                       length="4"
                       name="ReleaseYear" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReleaseMonth]"
+                      dataType="i4"
+                      name="ReleaseMonth" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReleaseDay]"
+                      dataType="i4"
+                      name="ReleaseDay" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1355,6 +1429,35 @@
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\Row Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="Row Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::VariableInvalidDates</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\Row Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\Row Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Data Flow Task\Row Count.Inputs[Row Count Input 1]">
                   <externalMetadataColumns />
                 </output>
               </outputs>
@@ -1660,6 +1763,11 @@
           </components>
           <paths>
             <path
+              refId="Package\Data Flow Task.Paths[Conditional Split Default Output]"
+              endId="Package\Data Flow Task\Row Count.Inputs[Row Count Input 1]"
+              name="Conditional Split Default Output"
+              startId="Package\Data Flow Task\Conditional Split.Outputs[Conditional Split Default Output]" />
+            <path
               refId="Package\Data Flow Task.Paths[Derived Column Output]"
               endId="Package\Data Flow Task\Conditional Split.Inputs[Conditional Split Input]"
               name="Derived Column Output"
@@ -1718,121 +1826,87 @@
           Id="Package\Data Flow Task\OLE DB Destination"
           TopLeft="520.306115807971,442.084027868535" />
         <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Data Flow Task\Derived Column"
+          TopLeft="327.306118683895,217.563023055934" />
+        <NodeLayout
+          Size="159.2,41.6"
+          Id="Package\Data Flow Task\Flat File Source 1"
+          TopLeft="438.77551113812,19.6638655289824" />
+        <NodeLayout
           Size="150.4,41.6"
           Id="Package\Data Flow Task\Flat File Source"
           TopLeft="220.999996706844,20.9999996870756" />
         <NodeLayout
           Size="154.4,41.6"
           Id="Package\Data Flow Task\Conditional Split"
-          TopLeft="432.306117119273,328.084029567268" />
+          TopLeft="422.306117097986,325.78991192222" />
         <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\Data Flow Task\Derived Column"
-          TopLeft="327.306118683895,200.084031474616" />
-        <EdgeLayout
-          Id="Package\Data Flow Task.Paths[Derived Column Output]"
-          TopLeft="403.706118683895,241.684031474616">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="105.799998435378,86.399998092652"
-              Start="0,0"
-              End="105.799998435378,78.899998092652">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,39.199999046326" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,39.199999046326"
-                    Point2="0,43.199999046326"
-                    Point3="4,43.199999046326" />
-                  <mssgle:LineSegment
-                    End="101.799998435378,43.199999046326" />
-                  <mssgle:CubicBezierSegment
-                    Point1="101.799998435378,43.199999046326"
-                    Point2="105.799998435378,43.199999046326"
-                    Point3="105.799998435378,47.199999046326" />
-                  <mssgle:LineSegment
-                    End="105.799998435378,78.899998092652" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="120,41.6"
+          Id="Package\Data Flow Task\Union All"
+          TopLeft="318.750000678535,115.525209982772" />
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Valid_Release_Date]"
-          TopLeft="509.506117119273,369.684029567268">
+          TopLeft="499.506117097986,367.38991192222">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="95.9999986886975,72.3999983012676"
+              EndConnector="105.999998709985,74.6941159463149"
               Start="0,0"
-              End="95.9999986886975,64.8999983012676">
+              End="105.999998709985,67.1941159463149">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,32.1999991506338" />
+                    End="0,33.3470579731575" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,32.1999991506338"
-                    Point2="0,36.1999991506338"
-                    Point3="4,36.1999991506338" />
+                    Point1="0,33.3470579731575"
+                    Point2="0,37.3470579731575"
+                    Point3="4,37.3470579731575" />
                   <mssgle:LineSegment
-                    End="91.9999986886975,36.1999991506338" />
+                    End="101.999998709985,37.3470579731575" />
                   <mssgle:CubicBezierSegment
-                    Point1="91.9999986886975,36.1999991506338"
-                    Point2="95.9999986886975,36.1999991506338"
-                    Point3="95.9999986886975,40.1999991506338" />
+                    Point1="101.999998709985,37.3470579731575"
+                    Point2="105.999998709985,37.3470579731575"
+                    Point3="105.999998709985,41.3470579731575" />
                   <mssgle:LineSegment
-                    End="95.9999986886975,64.8999983012676" />
+                    End="105.999998709985,67.1941159463149" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-4.80500065565123,41.1999991506338,105.61,16"
+              BoundingBox="0.194999354992667,42.3470579731575,105.61,16"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="159.2,41.6"
-          Id="Package\Data Flow Task\Flat File Source 1"
-          TopLeft="438.77551113812,19.6638655289824" />
-        <NodeLayout
-          Size="120,41.6"
-          Id="Package\Data Flow Task\Union All"
-          TopLeft="318.750000678535,101.323529322951" />
         <EdgeLayout
-          Id="Package\Data Flow Task.Paths[Flat File Source Output]"
-          TopLeft="296.199996706844,62.5999996870756">
+          Id="Package\Data Flow Task.Paths[Union All Output 1]"
+          TopLeft="378.750000678535,157.125209982772">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="82.5500039716911,38.7235296358751"
+              EndConnector="24.9561180053601,60.437813073162"
               Start="0,0"
-              End="82.5500039716911,31.2235296358751">
+              End="24.9561180053601,52.937813073162">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,15.3617648179375" />
+                    End="0,26.218906536581" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,15.3617648179375"
-                    Point2="0,19.3617648179375"
-                    Point3="4,19.3617648179375" />
+                    Point1="0,26.218906536581"
+                    Point2="0,30.218906536581"
+                    Point3="4,30.218906536581" />
                   <mssgle:LineSegment
-                    End="78.5500039716911,19.3617648179375" />
+                    End="20.9561180053601,30.218906536581" />
                   <mssgle:CubicBezierSegment
-                    Point1="78.5500039716911,19.3617648179375"
-                    Point2="82.5500039716911,19.3617648179375"
-                    Point3="82.5500039716911,23.3617648179375" />
+                    Point1="20.9561180053601,30.218906536581"
+                    Point2="24.9561180053601,30.218906536581"
+                    Point3="24.9561180053601,34.218906536581" />
                   <mssgle:LineSegment
-                    End="82.5500039716911,31.2235296358751" />
+                    End="24.9561180053601,52.937813073162" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1847,26 +1921,26 @@
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-120.958843792918,40.0596637939683"
+              EndConnector="-120.958843792918,54.2613444537892"
               Start="0,0"
-              End="-120.958843792918,32.5596637939683">
+              End="-120.958843792918,46.7613444537892">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,19.7195377727444" />
+                    End="0,28.128427637112" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,19.7195377727444"
-                    Point2="0,23.7195377727444"
-                    Point3="-4,23.7195377727444" />
+                    Point1="0,28.128427637112"
+                    Point2="0,32.128427637112"
+                    Point3="-4,32.128427637112" />
                   <mssgle:LineSegment
-                    End="-116.958843792918,23.7195377727444" />
+                    End="-116.958843792918,32.128427637112" />
                   <mssgle:CubicBezierSegment
-                    Point1="-116.958843792918,23.7195377727444"
-                    Point2="-120.958843792918,23.7195377727444"
-                    Point3="-120.958843792918,27.7195377727444" />
+                    Point1="-116.958843792918,32.128427637112"
+                    Point2="-120.958843792918,32.128427637112"
+                    Point3="-120.958843792918,36.128427637112" />
                   <mssgle:LineSegment
-                    End="-120.958843792918,32.5596637939683" />
+                    End="-120.958843792918,46.7613444537892" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1876,37 +1950,111 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Data Flow Task.Paths[Union All Output 1]"
-          TopLeft="378.750000678535,142.923529322951">
+          Id="Package\Data Flow Task.Paths[Flat File Source Output]"
+          TopLeft="296.199996706844,62.5999996870756">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="24.9561180053601,57.1605021516657"
+              EndConnector="63.8833373050243,52.925210295696"
               Start="0,0"
-              End="24.9561180053601,49.6605021516657">
+              End="63.8833373050243,45.425210295696">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,24.5802510758329" />
+                    End="0,27.33729556982" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,24.5802510758329"
-                    Point2="0,28.5802510758329"
-                    Point3="4,28.5802510758329" />
+                    Point1="0,27.33729556982"
+                    Point2="0,31.33729556982"
+                    Point3="4,31.33729556982" />
                   <mssgle:LineSegment
-                    End="20.9561180053601,28.5802510758329" />
+                    End="59.8833373050243,31.33729556982" />
                   <mssgle:CubicBezierSegment
-                    Point1="20.9561180053601,28.5802510758329"
-                    Point2="24.9561180053601,28.5802510758329"
-                    Point3="24.9561180053601,32.5802510758329" />
+                    Point1="59.8833373050243,31.33729556982"
+                    Point2="63.8833373050243,31.33729556982"
+                    Point3="63.8833373050243,35.33729556982" />
                   <mssgle:LineSegment
-                    End="24.9561180053601,49.6605021516657" />
+                    End="63.8833373050243,45.425210295696" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Derived Column Output]"
+          TopLeft="403.706118683895,259.163023055934">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="95.7999984140906,66.6268888662864"
+              Start="0,0"
+              End="95.7999984140906,59.1268888662864">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.3134444331432" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.3134444331432"
+                    Point2="0,33.3134444331432"
+                    Point3="4,33.3134444331432" />
+                  <mssgle:LineSegment
+                    End="91.7999984140906,33.3134444331432" />
+                  <mssgle:CubicBezierSegment
+                    Point1="91.7999984140906,33.3134444331432"
+                    Point2="95.7999984140906,33.3134444331432"
+                    Point3="95.7999984140906,37.3134444331432" />
+                  <mssgle:LineSegment
+                    End="95.7999984140906,59.1268888662864" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Data Flow Task\Row Count"
+          TopLeft="319.224489971865,424.957982820785" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Conditional Split Default Output]"
+          TopLeft="475.106117097986,367.38991192222">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-91.0816271261207,57.5680708985653"
+              Start="0,0"
+              End="-91.0816271261207,50.0680708985653">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.3814934111096" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.3814934111096"
+                    Point2="0,23.3814934111096"
+                    Point3="-4,23.3814934111096" />
+                  <mssgle:LineSegment
+                    End="-87.0816271261207,23.3814934111096" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-87.0816271261207,23.3814934111096"
+                    Point2="-91.0816271261207,23.3814934111096"
+                    Point3="-91.0816271261207,27.3814934111096" />
+                  <mssgle:LineSegment
+                    End="-91.0816271261207,50.0680708985653" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-116.15471981306,28.3814934111096,141.2278125,11.658203125"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
